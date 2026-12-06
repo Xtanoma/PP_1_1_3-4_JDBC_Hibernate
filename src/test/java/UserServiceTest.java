@@ -1,10 +1,17 @@
 import jm.task.core.jdbc.model.User;
 import jm.task.core.jdbc.service.UserService;
 import jm.task.core.jdbc.service.UserServiceImpl;
+import jm.task.core.jdbc.util.Util;
 import org.junit.Assert;
 import org.junit.Test;
 
+
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.List;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class UserServiceTest {
     private final UserService userService = new UserServiceImpl();
@@ -13,6 +20,14 @@ public class UserServiceTest {
     private final String testLastName = "Ivanov";
     private final byte testAge = 5;
 
+    //TODO - Тестовый метод для проверки коннкта
+    @Test
+    public void shouldGetJdbcConnection() throws SQLException {
+        try(Connection connection = Util.getConnection()) {
+            assertTrue(connection.isValid(1));
+            assertFalse(connection.isClosed());
+        }
+    }
 
     @Test
     public void dropUsersTable() {

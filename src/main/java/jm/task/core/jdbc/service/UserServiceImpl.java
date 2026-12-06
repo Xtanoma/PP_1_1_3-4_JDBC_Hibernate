@@ -4,6 +4,7 @@ import jm.task.core.jdbc.model.User;
 
 import java.util.List;
 
+// service переиспользует методы dao
 public class UserServiceImpl implements UserService {
     public void createUsersTable() {
 
