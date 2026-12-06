@@ -4,6 +4,7 @@ import jm.task.core.jdbc.model.User;
 
 import java.util.List;
 
+// Обработка всех исключений, связанных с работой с базой данных должна находиться в dao
 public class UserDaoHibernateImpl implements UserDao {
     public UserDaoHibernateImpl() {
 

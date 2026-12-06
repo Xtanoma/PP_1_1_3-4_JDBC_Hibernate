@@ -20,7 +20,7 @@ public class UserServiceTest {
     private final String testLastName = "Ivanov";
     private final byte testAge = 5;
 
-    //TODO - Тестовый метод для проверки коннкта
+    // Тестовый метод для проверки коннкта
     @Test
     public void shouldGetJdbcConnection() throws SQLException {
         try(Connection connection = Util.getConnection()) {
